@@ -5,15 +5,17 @@ import { api } from '@/lib/api';
 import VehiclesTab from '@/components/VehiclesTab';
 import PartsTab from '@/components/PartsTab';
 import ServicesTab from '@/components/ServicesTab';
+import TeamTab from '@/components/TeamTab';
 
 const TABS = [
+  { id: 'team', label: 'Team Member' },
   { id: 'vehicles', label: 'Vehicles' },
   { id: 'parts', label: 'Spare Parts' },
   { id: 'services', label: 'Service Logs' },
 ];
 
 export default function Home() {
-  const [tab, setTab] = useState('services');
+  const [tab, setTab] = useState('team');
   const [vehicles, setVehicles] = useState([]);
   const [parts, setParts] = useState([]);
   const [records, setRecords] = useState([]);
@@ -68,6 +70,7 @@ export default function Home() {
       </header>
 
       <main className="page">
+        {tab === 'team' && <TeamTab />}
         {tab === 'vehicles' && <VehiclesTab {...shared} />}
         {tab === 'parts' && <PartsTab {...shared} />}
         {tab === 'services' && <ServicesTab {...shared} />}
